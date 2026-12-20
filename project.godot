@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Parkour Sanbox"
+run/main_scene="uid://ckp05q8hic7wc"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

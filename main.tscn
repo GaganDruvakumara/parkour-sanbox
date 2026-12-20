@@ -1,3 +1,10 @@
 [gd_scene format=3 uid="uid://ckp05q8hic7wc"]
 
+[ext_resource type="PackedScene" uid="uid://d4lhi415cu0vt" path="res://scenes/player.tscn" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://275pqxfc07y8" path="res://scenes/world.tscn" id="2_h2yge"]
+
 [node name="Main" type="Node" unique_id=1700484430]
+
+[node name="CharacterBody3D" parent="." unique_id=836468611 instance=ExtResource("1_0xm2m")]
+
+[node name="World" parent="." unique_id=208935282 instance=ExtResource("2_h2yge")]
