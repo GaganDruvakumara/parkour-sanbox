@@ -1,8 +1,12 @@
 extends CharacterBody3D
 
+@onready var camera = $head/Camera3D
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
+const sensConstant = 0.05
+var sens = 0.25 * sensConstant
+var pitch = 0
 
 
 func _ready() -> void:
@@ -35,3 +39,11 @@ func _input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if event.is_action_pressed("leftClick"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		var relative = event.relative
+		pitch -= relative.y * sens
+		pitch = clamp(pitch, -1.6, 1.6)
+		camera.rotation.x = pitch
+		
