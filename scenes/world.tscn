@@ -1,10 +1,17 @@
 [gd_scene format=3 uid="uid://275pqxfc07y8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_o1ao8"]
-size = Vector3(20, 0.5, 20)
+size = Vector3(50, 0.5, 50)
 
 [sub_resource type="BoxMesh" id="BoxMesh_o1ao8"]
-size = Vector3(20, 0.5, 20)
+size = Vector3(50, 0.5, 50)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_o1ao8"]
+radius = 0.25
+
+[sub_resource type="SphereMesh" id="SphereMesh_o1ao8"]
+radius = 0.25
+height = 0.5
 
 [node name="World" type="Node3D" unique_id=208935282]
 
@@ -20,3 +27,12 @@ mesh = SubResource("BoxMesh_o1ao8")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=743668272]
 transform = Transform3D(0.70710677, -0.664463, 0.24184477, 0, 0.34202015, 0.9396926, -0.70710677, -0.664463, 0.24184477, 30, 30, 30)
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=2021014777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1915583311]
+shape = SubResource("SphereShape3D_o1ao8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=655566905]
+mesh = SubResource("SphereMesh_o1ao8")
