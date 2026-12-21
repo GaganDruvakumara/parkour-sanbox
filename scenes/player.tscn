@@ -7,6 +7,10 @@ margin = 0.0
 radius = 0.4
 height = 1.8
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_yy0bj"]
+radius = 0.4
+height = 1.8
+
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=836468611]
 script = ExtResource("1_3vyb7")
 
@@ -18,3 +22,7 @@ shape = SubResource("CapsuleShape3D_o1ao8")
 
 [node name="Camera3D" type="Camera3D" parent="head" unique_id=1751727171]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="head" unique_id=312258805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_yy0bj")

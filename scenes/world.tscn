@@ -6,6 +6,8 @@ size = Vector3(50, 0.5, 50)
 [sub_resource type="BoxMesh" id="BoxMesh_o1ao8"]
 size = Vector3(50, 0.5, 50)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nnsk1"]
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_o1ao8"]
 radius = 0.25
 
@@ -24,9 +26,13 @@ shape = SubResource("BoxShape3D_o1ao8")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1597917277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 mesh = SubResource("BoxMesh_o1ao8")
+surface_material_override/0 = SubResource("StandardMaterial3D_nnsk1")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=743668272]
 transform = Transform3D(0.70710677, -0.664463, 0.24184477, 0, 0.34202015, 0.9396926, -0.70710677, -0.664463, 0.24184477, 30, 30, 30)
+light_angular_distance = 4.0
+shadow_enabled = true
+shadow_blur = 1.891
 
 [node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=2021014777]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
