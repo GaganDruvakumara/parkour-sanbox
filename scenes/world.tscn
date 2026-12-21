@@ -8,6 +8,11 @@ size = Vector3(50, 0.5, 50)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nnsk1"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_e5uuo"]
+friction = 0.09
+rough = true
+bounce = 0.34
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_o1ao8"]
 radius = 0.25
 
@@ -36,6 +41,8 @@ shadow_blur = 1.891
 
 [node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=2021014777]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mass = 0.5
+physics_material_override = SubResource("PhysicsMaterial_e5uuo")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1915583311]
 shape = SubResource("SphereShape3D_o1ao8")
