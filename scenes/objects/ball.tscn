@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://blopeoo2iaq0i"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hlf5b"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_o1ao8"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_n42re"]
+
+[node name="RigidBody3D" type="RigidBody3D" unique_id=1005355787]
+physics_material_override = SubResource("PhysicsMaterial_hlf5b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1411536856]
+shape = SubResource("SphereShape3D_o1ao8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=95093205]
+mesh = SubResource("SphereMesh_n42re")
