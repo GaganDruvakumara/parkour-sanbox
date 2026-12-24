@@ -1,13 +1,14 @@
 extends CharacterBody3D
 
-@onready var camera = $head/Camera3D
+@onready var head: Node3D = $head
+@onready var interactRay: RayCast3D = $head/Camera3D/RayCast3D
 
 
-const JUMP_VELOCITY = 4.5
-const sensConstant = -0.02
-var speed = 5.0
-var sens = 0.25 * sensConstant
-var pitch = 0
+const JUMP_VELOCITY: float = 4.5
+const sensConstant: float = -0.02
+var speed: float = 5.0
+var sens: float = 0.25 * sensConstant
+var pitch: float = 0
 
 
 func _ready() -> void:
@@ -49,7 +50,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var relative = event.relative
 		pitch += relative.y * sens
-		pitch = clamp(pitch, -1.6, 1.6)
-		camera.rotation.x = pitch
+		pitch = clamp(pitch, -1.5, 1.5)
+		head.rotation.x = pitch
 		rotate_y(relative.x * sens)
+	if event.is_action_pressed("interact"):
+		if interactRay.is_colliding():
+			var obj: Object = interactRay.get_collider()
+			print(obj.name)
 		

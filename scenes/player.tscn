@@ -18,11 +18,14 @@ script = ExtResource("1_3vyb7")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_o1ao8")
 
-[node name="head" type="Node3D" parent="." unique_id=1370799070]
-
-[node name="Camera3D" type="Camera3D" parent="head" unique_id=1751727171]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="head" unique_id=312258805]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=312258805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("CapsuleMesh_yy0bj")
+
+[node name="head" type="Node3D" parent="." unique_id=1370799070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="head" unique_id=1751727171]
+
+[node name="RayCast3D" type="RayCast3D" parent="head/Camera3D" unique_id=2083507004]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
