@@ -7,13 +7,12 @@ extends CharacterBody3D
 
 const JUMP_VELOCITY: float = 4.5
 const sensConstant: float = -0.02
-const holdingRayStrength: float = 0.05
+const holdingRayStrength: float = 2
 const holdingRayRange: float = 2.0
 var speed: float = 5.0
 var sens: float = 0.25 * sensConstant
 var pitch: float = 0
 var holding: RigidBody3D = null
-var headDir: Vector3 = -global_transform.basis.z.normalized()
 
 
 func _ready() -> void:
@@ -45,9 +44,9 @@ func _physics_process(delta: float) -> void:
 		interactLabel.text = ""
 		
 	if holding:
+		var headDir: Vector3 = -global_transform.basis.z.normalized()
 		var targetPos: Vector3 = head.global_position + headDir * holdingRayRange
-		var newVel = targetPos - holding.global_position
-		holding.linear_velocity = newVel
+		holding.linear_velocity = (targetPos - holding.global_position) * holdingRayStrength
 	
 	move_and_slide()
 		
