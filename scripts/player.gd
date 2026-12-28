@@ -6,18 +6,18 @@ extends CharacterBody3D
 @onready var chargeBar: ProgressBar = $"../HUD/ProgressBar"
 
 
-const JUMP_VELOCITY: float = 4.5
+const jumpVel: float = 4.5
 const sensConstant: float = -0.02
 const holdingRayStrength: float = 2
 const holdingRayRange: float = 2.0
 const maxChargeTime: float = 0.75
-const chargeStrengthConst: float = 10
+const chargeStrengthConst: float = 15
 var speed: float = 5.0
 var sens: float = 0.25 * sensConstant
 var pitch: float = 0
 var charging: bool = false
 var chargeTime: float = 0
-var holding: RigidBody3D = null
+var heldObject: RigidBody3D = null
 
 
 func _ready() -> void:
@@ -30,7 +30,7 @@ func _physics_process(delta: float) -> void:
 
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+		velocity.y = jumpVel
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -40,19 +40,19 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction.x * speed
 		velocity.z = direction.z * speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, speed*.25)
-		velocity.z = move_toward(velocity.z, 0, speed*.25)
+		velocity.x = move_toward(velocity.x, 0, speed*.1)
+		velocity.z = move_toward(velocity.z, 0, speed*.1)
 		
-	if interactRay.is_colliding() && !holding && interactRay.get_collider() is RigidBody3D:
+	if interactRay.is_colliding() && !heldObject && interactRay.get_collider() is RigidBody3D:
 		interactLabel.text = "Press [E] to interact with " + interactRay.get_collider().name
 	else:
 		interactLabel.text = ""
-	if holding:
-		interactLabel.text = "Hold [F] to throw " + holding.name
+	if heldObject:
+		interactLabel.text = "Hold [F] to throw " + heldObject.name
 		
-	if holding:
+	if heldObject:
 		var targetPos: Vector3 = head.to_global(Vector3(0,0,-holdingRayRange))
-		holding.linear_velocity = (targetPos - holding.global_position) * holdingRayStrength
+		heldObject.linear_velocity = (targetPos - heldObject.global_position) * holdingRayStrength
 		
 	if charging:
 		chargeTime += delta
@@ -84,20 +84,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotate_y(relative.x * sens)
 	if event.is_action_pressed("interact"):
 		var obj = interactRay.get_collider()
-		if(!holding && obj is RigidBody3D):
+		if(!heldObject && obj is RigidBody3D):
 			if interactRay.is_colliding():
-				holding = obj
+				heldObject = obj
 				print("Now holding " + str(obj.name))
 		else:
-			holding = null
+			heldObject = null
 	
-	if event.is_action_pressed("throw") && holding:
+	if event.is_action_pressed("throw") && heldObject:
 		chargeBar.visible = true
 		charging = true
-	if event.is_action_released("throw") && holding:
+	if event.is_action_released("throw") && heldObject:
 		var chargeStrength: float = (chargeTime/maxChargeTime) * chargeStrengthConst
-		holding.apply_central_impulse(-head.global_transform.basis.z.normalized() * chargeStrength)
+		heldObject.apply_central_impulse(-head.global_transform.basis.z.normalized() * chargeStrength)
 		charging = false
 		chargeTime = 0
-		holding = null
+		heldObject = null
 		
