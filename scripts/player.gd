@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 @onready var head: Node3D = $head
 @onready var interactRay: RayCast3D = $head/Camera3D/RayCast3D
+@onready var interactLabel: Label = $"../HUD/interactText"
 
 
 const JUMP_VELOCITY: float = 4.5
@@ -34,7 +35,11 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed*.25)
 		velocity.z = move_toward(velocity.z, 0, speed*.25)
-	
+		
+	if interactRay.is_colliding() && !holding && interactRay.get_collider() is RigidBody3D:
+		interactLabel.text = "Press E to interact with " + interactRay.get_collider().name
+	else:
+		interactLabel.text = ""
 	
 	move_and_slide()
 		
@@ -56,12 +61,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		head.rotation.x = pitch
 		rotate_y(relative.x * sens)
 	if event.is_action_pressed("interact"):
-		if interactRay.is_colliding():
-			var obj = interactRay.get_collider()
-			if(!holding):
+		var obj = interactRay.get_collider()
+		if(!holding && obj is RigidBody3D):
+			if interactRay.is_colliding():
 				holding = obj
 				print("Now holding " + str(obj.name))
-			else:
-				holding = null
-				print("not holding")
+		else:
+			holding = null
+			print("not holding")
 		

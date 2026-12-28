@@ -11,3 +11,18 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(234.5, -17.5)
 offset_transform_scale = Vector2(0.2, 0.2)
 texture = ExtResource("1_ahhtf")
+
+[node name="interactText" type="Label" parent="." unique_id=1875396736]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.8
+anchor_right = 0.5
+anchor_bottom = 0.8
+offset_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+offset_transform_enabled = true
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 28
+text = "Interact"
+horizontal_alignment = 1
