@@ -24,5 +24,4 @@ grow_horizontal = 2
 offset_transform_enabled = true
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 28
-text = "Interact"
 horizontal_alignment = 1
