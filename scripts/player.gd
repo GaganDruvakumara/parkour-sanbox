@@ -3,13 +3,14 @@ extends CharacterBody3D
 @onready var head: Node3D = $head
 @onready var interactRay: RayCast3D = $head/Camera3D/RayCast3D
 @onready var interactLabel: Label = $"../HUD/interactText"
+@onready var chargeBar: ProgressBar = $"../HUD/ProgressBar"
 
 
 const JUMP_VELOCITY: float = 4.5
 const sensConstant: float = -0.02
 const holdingRayStrength: float = 2
 const holdingRayRange: float = 2.0
-const maxChargeTime: float = 2
+const maxChargeTime: float = 0.75
 const chargeStrengthConst: float = 10
 var speed: float = 5.0
 var sens: float = 0.25 * sensConstant
@@ -46,6 +47,8 @@ func _physics_process(delta: float) -> void:
 		interactLabel.text = "Press [E] to interact with " + interactRay.get_collider().name
 	else:
 		interactLabel.text = ""
+	if holding:
+		interactLabel.text = "Hold [F] to throw " + holding.name
 		
 	if holding:
 		var targetPos: Vector3 = head.to_global(Vector3(0,0,-holdingRayRange))
@@ -54,6 +57,11 @@ func _physics_process(delta: float) -> void:
 	if charging:
 		chargeTime += delta
 		chargeTime = clamp(chargeTime, 0, maxChargeTime)
+		chargeBar.value = (chargeTime / maxChargeTime) * 100
+	elif chargeBar.value:
+		chargeBar.value = move_toward(chargeBar.value, 0, 8)
+	else:
+		chargeBar.visible = false
 	
 	move_and_slide()
 		
@@ -82,13 +90,14 @@ func _unhandled_input(event: InputEvent) -> void:
 				print("Now holding " + str(obj.name))
 		else:
 			holding = null
-			print("not holding")
 	
 	if event.is_action_pressed("throw") && holding:
+		chargeBar.visible = true
 		charging = true
 	if event.is_action_released("throw") && holding:
-		charging = false
 		var chargeStrength: float = (chargeTime/maxChargeTime) * chargeStrengthConst
 		holding.apply_central_impulse(-head.global_transform.basis.z.normalized() * chargeStrength)
+		charging = false
+		chargeTime = 0
 		holding = null
 		
