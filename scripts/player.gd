@@ -44,8 +44,7 @@ func _physics_process(delta: float) -> void:
 		interactLabel.text = ""
 		
 	if holding:
-		var headDir: Vector3 = -global_transform.basis.z.normalized()
-		var targetPos: Vector3 = head.global_position + headDir * holdingRayRange
+		var targetPos: Vector3 = head.to_global(Vector3(0,0,-holdingRayRange))
 		holding.linear_velocity = (targetPos - holding.global_position) * holdingRayStrength
 	
 	move_and_slide()
