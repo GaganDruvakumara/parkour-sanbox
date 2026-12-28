@@ -35,6 +35,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, speed*.25)
 		velocity.z = move_toward(velocity.z, 0, speed*.25)
 	
+	
 	move_and_slide()
 		
 func _input(event: InputEvent) -> void:

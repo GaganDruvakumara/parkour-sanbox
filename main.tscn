@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://d4lhi415cu0vt" path="res://scenes/player.tscn" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://275pqxfc07y8" path="res://scenes/world.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://blieoqqosn720" path="res://scenes/hud.tscn" id="3_h2yge"]
 
 [node name="Main" type="Node" unique_id=1700484430]
 
@@ -9,3 +10,5 @@
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4170556, 0)
 
 [node name="World" parent="." unique_id=208935282 instance=ExtResource("2_h2yge")]
+
+[node name="HUD" parent="." unique_id=1167596945 instance=ExtResource("3_h2yge")]

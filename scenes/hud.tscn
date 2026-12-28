@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://blieoqqosn720"]
+
+[ext_resource type="Texture2D" uid="uid://dolm1q4uhadn0" path="res://assets/crosshair.svg" id="1_ahhtf"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1167596945]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=202120808]
+offset_right = 40.0
+offset_bottom = 40.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(234.5, -17.5)
+offset_transform_scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_ahhtf")
