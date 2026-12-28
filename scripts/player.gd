@@ -9,9 +9,13 @@ const JUMP_VELOCITY: float = 4.5
 const sensConstant: float = -0.02
 const holdingRayStrength: float = 2
 const holdingRayRange: float = 2.0
+const maxChargeTime: float = 2
+const chargeStrengthConst: float = 10
 var speed: float = 5.0
 var sens: float = 0.25 * sensConstant
 var pitch: float = 0
+var charging: bool = false
+var chargeTime: float = 0
 var holding: RigidBody3D = null
 
 
@@ -39,13 +43,17 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, speed*.25)
 		
 	if interactRay.is_colliding() && !holding && interactRay.get_collider() is RigidBody3D:
-		interactLabel.text = "Press E to interact with " + interactRay.get_collider().name
+		interactLabel.text = "Press [E] to interact with " + interactRay.get_collider().name
 	else:
 		interactLabel.text = ""
 		
 	if holding:
 		var targetPos: Vector3 = head.to_global(Vector3(0,0,-holdingRayRange))
 		holding.linear_velocity = (targetPos - holding.global_position) * holdingRayStrength
+		
+	if charging:
+		chargeTime += delta
+		chargeTime = clamp(chargeTime, 0, maxChargeTime)
 	
 	move_and_slide()
 		
@@ -63,7 +71,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var relative = event.relative
 		pitch += relative.y * sens
-		pitch = clamp(pitch, -1.5, 1.5)
+		pitch = clamp(pitch, deg_to_rad(-90), deg_to_rad(90))
 		head.rotation.x = pitch
 		rotate_y(relative.x * sens)
 	if event.is_action_pressed("interact"):
@@ -75,4 +83,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			holding = null
 			print("not holding")
+	
+	if event.is_action_pressed("throw") && holding:
+		charging = true
+	if event.is_action_released("throw") && holding:
+		charging = false
+		var chargeStrength: float = (chargeTime/maxChargeTime) * chargeStrengthConst
+		holding.apply_central_impulse(-head.global_transform.basis.z.normalized() * chargeStrength)
+		holding = null
 		
