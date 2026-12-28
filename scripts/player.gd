@@ -4,12 +4,12 @@ extends CharacterBody3D
 @onready var interactRay: RayCast3D = $head/Camera3D/RayCast3D
 @onready var interactLabel: Label = $"../HUD/interactText"
 @onready var chargeBar: ProgressBar = $"../HUD/ProgressBar"
+@onready var controlsLabel: Label = $"../HUD/controlsLabel"
 
 
 const jumpVel: float = 4.5
 const sensConstant: float = -0.02
 const holdingRayStrength: float = 2
-const holdingRayRange: float = 2.0
 const maxChargeTime: float = 0.75
 const chargeStrengthConst: float = 15
 var speed: float = 5.0
@@ -18,13 +18,14 @@ var pitch: float = 0
 var charging: bool = false
 var chargeTime: float = 0
 var heldObject: RigidBody3D = null
+var holdingRayRange: float = 2.0
+
 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -60,8 +61,9 @@ func _physics_process(delta: float) -> void:
 		chargeBar.value = (chargeTime / maxChargeTime) * 100
 	elif chargeBar.value:
 		chargeBar.value = move_toward(chargeBar.value, 0, 8)
-	else:
-		chargeBar.visible = false
+
+	chargeBar.visible = (chargeTime / maxChargeTime) > 0	
+
 	
 	move_and_slide()
 		
@@ -92,7 +94,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			heldObject = null
 	
 	if event.is_action_pressed("throw") && heldObject:
-		chargeBar.visible = true
 		charging = true
 	if event.is_action_released("throw") && heldObject:
 		var chargeStrength: float = (chargeTime/maxChargeTime) * chargeStrengthConst
@@ -101,3 +102,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		chargeTime = 0
 		heldObject = null
 		
+	if event.is_action_pressed("scrollDown"):
+		holdingRayRange -= 0.1
+		holdingRayRange = clamp(holdingRayRange, 1, 5)
+	if event.is_action_pressed("scrollUp"):
+		holdingRayRange += 0.1
+		holdingRayRange = clamp(holdingRayRange, 1, 5)
+	if event.is_action_pressed("showControls"):
+		controlsLabel.visible = !controlsLabel.visible		

@@ -4,7 +4,7 @@
 
 [node name="HUD" type="CanvasLayer" unique_id=1167596945]
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=202120808]
+[node name="crosshair" type="TextureRect" parent="." unique_id=202120808]
 offset_right = 40.0
 offset_bottom = 40.0
 offset_transform_enabled = true
@@ -27,6 +27,7 @@ theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1674295676]
+visible = false
 custom_minimum_size = Vector2(300, 0)
 anchors_preset = 8
 anchor_left = 0.5
@@ -40,3 +41,17 @@ offset_bottom = 73.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="controlsLabel" type="Label" parent="." unique_id=1838142399]
+offset_right = 40.0
+offset_bottom = 23.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 20)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "Controls
+
+[WASD] Movement
+[E] Pick up/Drop/Interact
+[F] Throw
+[H] Show/Hide controls"
