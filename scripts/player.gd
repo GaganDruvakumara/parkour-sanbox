@@ -9,6 +9,7 @@ const sensConstant: float = -0.02
 var speed: float = 5.0
 var sens: float = 0.25 * sensConstant
 var pitch: float = 0
+var holding: RigidBody3D = null
 
 
 func _ready() -> void:
@@ -55,6 +56,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotate_y(relative.x * sens)
 	if event.is_action_pressed("interact"):
 		if interactRay.is_colliding():
-			var obj: Object = interactRay.get_collider()
-			print(obj.name)
+			var obj = interactRay.get_collider()
+			if(!holding):
+				holding = obj
+				print("Now holding " + str(obj.name))
+			else:
+				holding = null
+				print("not holding")
 		
