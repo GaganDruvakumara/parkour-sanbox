@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://blopeoo2iaq0i"]
 
+[ext_resource type="Material" uid="uid://bf5vaxe3kyumc" path="res://assets/materials/Metal046/Metal046B_2K-JPG.tres" id="1_itkb2"]
+
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hlf5b"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_o1ao8"]
@@ -13,4 +15,6 @@ physics_material_override = SubResource("PhysicsMaterial_hlf5b")
 shape = SubResource("SphereShape3D_o1ao8")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=95093205]
+gi_mode = 2
 mesh = SubResource("SphereMesh_n42re")
+surface_material_override/0 = ExtResource("1_itkb2")

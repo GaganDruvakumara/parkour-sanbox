@@ -60,6 +60,7 @@ func _physics_process(delta: float) -> void:
 		chargeTime = clamp(chargeTime, 0, maxChargeTime)
 		chargeBar.value = (chargeTime / maxChargeTime) * 100
 	elif chargeBar.value:
+		print("reducing")
 		chargeBar.value = move_toward(chargeBar.value, 0, 8)
 
 	chargeBar.visible = (chargeTime / maxChargeTime) > 0	
@@ -85,6 +86,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		head.rotation.x = pitch
 		rotate_y(relative.x * sens)
 	if event.is_action_pressed("interact"):
+		charging = false
+		print(chargeTime)
 		var obj = interactRay.get_collider()
 		if(!heldObject && obj is RigidBody3D):
 			if interactRay.is_colliding():

@@ -2,8 +2,28 @@
 
 [ext_resource type="Material" uid="uid://cii64nxirfqdf" path="res://assets/materials/pavingStone079/PavingStones079_2K-JPG.tres" id="1_4wyf3"]
 [ext_resource type="PackedScene" uid="uid://blopeoo2iaq0i" path="res://scenes/objects/ball.tscn" id="1_nnsk1"]
+[ext_resource type="Texture2D" uid="uid://ccxew40ii2f1a" path="res://assets/materials/kloppenheim_06_puresky_4k.exr" id="1_qfnet"]
+[ext_resource type="Material" uid="uid://cbgt2ij352oy" path="res://assets/materials/Rock034/Rock034_2K-JPG.tres" id="2_71j4m"]
 [ext_resource type="Material" uid="uid://bma0mu3dghj56" path="res://assets/materials/Concrete044/Concrete044C_2K-JPG.tres" id="2_k0juu"]
 [ext_resource type="Material" uid="uid://ddffy1usijw8a" path="res://assets/materials/DiamondPlate008/DiamondPlate008C_2K-JPG.tres" id="6_i7141"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_i7141"]
+panorama = ExtResource("1_qfnet")
+
+[sub_resource type="Sky" id="Sky_qfnet"]
+sky_material = SubResource("PanoramaSkyMaterial_i7141")
+
+[sub_resource type="Environment" id="Environment_k0juu"]
+background_mode = 2
+sky = SubResource("Sky_qfnet")
+ambient_light_source = 3
+reflected_light_source = 2
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+glow_enabled = true
+glow_bloom = 0.1
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_o1ao8"]
 size = Vector3(50, 0.5, 50)
@@ -15,6 +35,7 @@ size = Vector3(50, 0.5, 50)
 size = Vector3(0.5, 5, 50)
 
 [sub_resource type="BoxMesh" id="BoxMesh_n42re"]
+material = ExtResource("2_71j4m")
 size = Vector3(0.5, 5, 50)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nnsk1"]
@@ -34,11 +55,15 @@ size = Vector3(2, 1, 2)
 [node name="World" type="Node3D" unique_id=208935282]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=743668272]
-transform = Transform3D(0.70710677, -0.66446304, 0.2418448, 0.3430289, 0.6214212, 0.7043912, -0.61832935, -0.41512, 0.6673412, 26.696333, 40.20092, 27.534452)
-light_energy = 4.327
-light_angular_distance = 4.0
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, -5, 40.201, 50)
+light_energy = 2.742
+light_angular_distance = 0.5
 shadow_enabled = true
 shadow_blur = 1.891
+directional_shadow_max_distance = 930.4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1674933343]
+environment = SubResource("Environment_k0juu")
 
 [node name="floor" type="StaticBody3D" parent="." unique_id=1048393749]
 
@@ -108,13 +133,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("BoxMesh_yy0bj")
 surface_material_override/0 = ExtResource("2_k0juu")
 
-[node name="StaticBody3D3" type="StaticBody3D" parent="." unique_id=334649615]
+[node name="startPlatform" type="StaticBody3D" parent="." unique_id=334649615]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3" unique_id=2019944772]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="startPlatform" unique_id=2019944772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_e5uuo")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D3" unique_id=2018718939]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="startPlatform" unique_id=2018718939]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 mesh = SubResource("BoxMesh_nnsk1")
 
