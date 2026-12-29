@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://d03y1o2dej4rt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o1ao8"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n42re"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="RigidBody3D" type="RigidBody3D" unique_id=1154037165]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1459888537]
+shape = SubResource("BoxShape3D_o1ao8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1253298694]
+mesh = SubResource("BoxMesh_n42re")
