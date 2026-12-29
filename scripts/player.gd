@@ -19,6 +19,7 @@ var charging: bool = false
 var chargeTime: float = 0
 var heldObject: RigidBody3D = null
 var holdingRayRange: float = 2.0
+var crouching: bool = false
 
 
 
@@ -33,8 +34,11 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jumpVel
 
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
+	if Input.is_action_pressed("sprint"):
+		speed = 8
+	else:
+		speed = 5.0
+	
 	var input_dir := Input.get_vector("moveLeft", "moveRight", "moveForward", "moveBack")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
@@ -69,14 +73,10 @@ func _physics_process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("escape"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if event.is_action_pressed("leftClick"):
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	if event.is_action_pressed("sprint"):
-		speed = 10.0
-	if event.is_action_released("sprint"):
-		speed = 5.0
 		
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("leftClick"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var relative = event.relative
 		pitch += relative.y * sens
@@ -93,13 +93,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			heldObject = null
 			charging = false
 	
-	if event.is_action_pressed("throw") && heldObject:
-		charging = true
-	if event.is_action_released("throw") && heldObject:
-		var chargeStrength: float = (chargeTime/maxChargeTime) * chargeStrengthConst
-		heldObject.apply_central_impulse(-head.global_transform.basis.z.normalized() * chargeStrength)
-		charging = false
-		heldObject = null
+	if event.is_action("throw") && heldObject:
+		charging = event.is_pressed()
+		if !charging:
+			var chargeStrength: float = (chargeTime/maxChargeTime) * chargeStrengthConst
+			heldObject.apply_central_impulse(-head.global_transform.basis.z.normalized() * chargeStrength)
+			heldObject = null
 		
 	if event.is_action_pressed("scrollDown"):
 		holdingRayRange -= 0.1
@@ -109,3 +108,5 @@ func _unhandled_input(event: InputEvent) -> void:
 		holdingRayRange = clamp(holdingRayRange, 1, 5)
 	if event.is_action_pressed("showControls"):
 		controlsLabel.visible = !controlsLabel.visible
+	
+	#if event.is_action
