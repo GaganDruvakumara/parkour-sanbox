@@ -14,7 +14,7 @@ const sensConstant: float = -0.02
 const holdingRayStrength: float = 2
 const maxChargeTime: float = 0.75
 const chargeStrengthConst: float = 15
-const heightCrouch: float = 1.2
+const heightCrouch: float = 1.4
 const heightStand: float = 1.8
 var speed: float = 5.0
 var sens: float = 0.25 * sensConstant
@@ -49,10 +49,12 @@ func _physics_process(delta: float) -> void:
 	else:
 		speed = 5.0
 	
-	if Input.is_action_pressed("croutch"):
-		setPlayerHeight(heightCrouch)
+	var newHeight: float = 1.8
+	if Input.is_action_pressed("crouch"):
+		newHeight = move_toward(playerCollision.shape.height, heightCrouch, 0.1)
 	else:
-		setPlayerHeight(heightStand)
+		newHeight = move_toward(playerCollision.shape.height, heightStand, 0.1)
+	setPlayerHeight(newHeight)
 	
 	var input_dir := Input.get_vector("moveLeft", "moveRight", "moveForward", "moveBack")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
