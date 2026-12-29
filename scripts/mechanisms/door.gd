@@ -4,7 +4,7 @@ extends Node3D
 @onready var sliderMesh: MeshInstance3D = $doorSlider/MeshInstance3D
 @onready var sliderCollision: CollisionShape3D = $doorSlider/CollisionShape3D
 
-const doorSpeed: float = 10
+const doorSpeed: float = 5
 var open: bool = false
 var isStatic: bool = false
 
@@ -22,6 +22,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	pass
+
+func _physics_process(delta: float) -> void:
 	if !isStatic:
 		var height: float = slider.position.y
 		if open:
