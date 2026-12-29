@@ -5,6 +5,8 @@ extends CharacterBody3D
 @onready var interactLabel: Label = $"../HUD/interactText"
 @onready var chargeBar: ProgressBar = $"../HUD/ProgressBar"
 @onready var controlsLabel: Label = $"../HUD/controlsLabel"
+@onready var playerCollision: CollisionShape3D = $CollisionShape3D
+@onready var playerMesh: MeshInstance3D = $MeshInstance3D
 
 
 const jumpVel: float = 4.5
@@ -12,6 +14,8 @@ const sensConstant: float = -0.02
 const holdingRayStrength: float = 2
 const maxChargeTime: float = 0.75
 const chargeStrengthConst: float = 15
+const heightCrouch: float = 1.2
+const heightStand: float = 1.8
 var speed: float = 5.0
 var sens: float = 0.25 * sensConstant
 var pitch: float = 0
@@ -19,8 +23,14 @@ var charging: bool = false
 var chargeTime: float = 0
 var heldObject: RigidBody3D = null
 var holdingRayRange: float = 2.0
-var crouching: bool = false
 
+
+func setPlayerHeight(height: float):
+	playerCollision.shape.height = height
+	playerCollision.position.y = height / 2
+	playerMesh.mesh.height = height
+	playerMesh.position.y = height / 2
+	head.position.y = height - 0.3
 
 
 func _ready() -> void:
@@ -38,6 +48,11 @@ func _physics_process(delta: float) -> void:
 		speed = 8
 	else:
 		speed = 5.0
+	
+	if Input.is_action_pressed("croutch"):
+		setPlayerHeight(heightCrouch)
+	else:
+		setPlayerHeight(heightStand)
 	
 	var input_dir := Input.get_vector("moveLeft", "moveRight", "moveForward", "moveBack")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -108,5 +123,3 @@ func _unhandled_input(event: InputEvent) -> void:
 		holdingRayRange = clamp(holdingRayRange, 1, 5)
 	if event.is_action_pressed("showControls"):
 		controlsLabel.visible = !controlsLabel.visible
-	
-	#if event.is_action
