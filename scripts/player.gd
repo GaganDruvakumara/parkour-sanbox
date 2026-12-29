@@ -58,11 +58,9 @@ func _physics_process(delta: float) -> void:
 	if charging:
 		chargeTime += delta
 		chargeTime = clamp(chargeTime, 0, maxChargeTime)
-		chargeBar.value = (chargeTime / maxChargeTime) * 100
 	elif chargeBar.value:
-		print("reducing")
-		chargeBar.value = move_toward(chargeBar.value, 0, 8)
-
+		chargeTime = move_toward(chargeTime, 0, 0.08)
+	chargeBar.value = (chargeTime / maxChargeTime) * 100
 	chargeBar.visible = (chargeTime / maxChargeTime) > 0	
 
 	
@@ -86,8 +84,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		head.rotation.x = pitch
 		rotate_y(relative.x * sens)
 	if event.is_action_pressed("interact"):
-		charging = false
-		print(chargeTime)
 		var obj = interactRay.get_collider()
 		if(!heldObject && obj is RigidBody3D):
 			if interactRay.is_colliding():
@@ -95,6 +91,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				print("Now holding " + str(obj.name))
 		else:
 			heldObject = null
+			charging = false
 	
 	if event.is_action_pressed("throw") && heldObject:
 		charging = true
@@ -102,7 +99,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		var chargeStrength: float = (chargeTime/maxChargeTime) * chargeStrengthConst
 		heldObject.apply_central_impulse(-head.global_transform.basis.z.normalized() * chargeStrength)
 		charging = false
-		chargeTime = 0
 		heldObject = null
 		
 	if event.is_action_pressed("scrollDown"):
@@ -112,4 +108,4 @@ func _unhandled_input(event: InputEvent) -> void:
 		holdingRayRange += 0.1
 		holdingRayRange = clamp(holdingRayRange, 1, 5)
 	if event.is_action_pressed("showControls"):
-		controlsLabel.visible = !controlsLabel.visible		
+		controlsLabel.visible = !controlsLabel.visible
