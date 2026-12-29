@@ -8,6 +8,8 @@ extends CharacterBody3D
 @onready var playerCollision: CollisionShape3D = $CollisionShape3D
 @onready var playerMesh: MeshInstance3D = $MeshInstance3D
 
+@onready var door = $"../World/door"
+var doorState: bool = false
 
 const jumpVel: float = 4.5
 const sensConstant: float = -0.02
@@ -90,10 +92,13 @@ func _physics_process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("escape"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("leftClick"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		doorState = !doorState
+		door.setOpenState(doorState)
+		print("Set to " + str(doorState))
+		
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var relative = event.relative
 		pitch += relative.y * sens

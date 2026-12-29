@@ -152,4 +152,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.64064, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.477126, 13.458019, 0)
 
 [node name="door" parent="." unique_id=357046272 instance=ExtResource("7_4mrxx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.808, 0, 3.28)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12787628, 0, -5.3818407)
