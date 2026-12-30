@@ -24,6 +24,7 @@ var charging: bool = false
 var chargeTime: float = 0
 var heldObject: RigidBody3D = null
 var holdingRayRange: float = 2.0
+var forceApplied: Vector3 = Vector3(0,0,0)
 
 
 func setPlayerHeight(height: float):
@@ -83,7 +84,10 @@ func _physics_process(delta: float) -> void:
 	elif chargeBar.value:
 		chargeTime = move_toward(chargeTime, 0, 0.08)
 	chargeBar.value = (chargeTime / maxChargeTime) * 100
-	chargeBar.visible = (chargeTime / maxChargeTime) > 0	
+	chargeBar.visible = (chargeTime / maxChargeTime) > 0
+
+	var acceleration: Vector3 = forceApplied / mass
+	velocity += acceleration * delta
 
 	
 	move_and_slide()
@@ -127,6 +131,3 @@ func _unhandled_input(event: InputEvent) -> void:
 		holdingRayRange = clamp(holdingRayRange, 1, 5)
 	if event.is_action_pressed("showControls"):
 		controlsLabel.visible = !controlsLabel.visible
-
-
-	
