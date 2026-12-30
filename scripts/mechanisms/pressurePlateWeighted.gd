@@ -1,7 +1,19 @@
 extends pressurePlate
 
-var activationWeight: float = 20.0
+var activationWeight: float = 2.0
+
+func getWeightOnPlate():
+	var bodies: Array[Node3D] = getBodiesOnPlate()
+	var weight: float = 0.0
+	for body in bodies:
+		if body is RigidBody3D:
+			weight += body.mass
+		elif body is CharacterBody3D:
+			weight += body.weight
+	return weight
+			
 
 func getState():
-	print(getBodiesOnPlate())
+	if getWeightOnPlate() >= activationWeight:
+		return true
 	return false
