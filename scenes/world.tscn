@@ -8,7 +8,7 @@
 [ext_resource type="Material" uid="uid://ddffy1usijw8a" path="res://assets/materials/DiamondPlate008/DiamondPlate008C_2K-JPG.tres" id="6_i7141"]
 [ext_resource type="PackedScene" uid="uid://y3kxbdr3s748" path="res://scenes/mechanisms/door.tscn" id="7_4mrxx"]
 [ext_resource type="PackedScene" uid="uid://d03y1o2dej4rt" path="res://scenes/objects/smolCube.tscn" id="7_i7141"]
-[ext_resource type="PackedScene" uid="uid://d0vaw65mt3uhw" path="res://scenes/mechanisms/pressurePlate.tscn" id="9_7r4gi"]
+[ext_resource type="PackedScene" uid="uid://c4jos8g4q75y3" path="res://scenes/mechanisms/pressurePlateWeighted.tscn" id="9_7r4gi"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_i7141"]
 panorama = ExtResource("1_qfnet")
@@ -155,5 +155,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.477126, 13.458019, 0)
 [node name="door" parent="." unique_id=357046272 instance=ExtResource("7_4mrxx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12787628, 0, -5.3818407)
 
-[node name="pressurePlate" parent="." unique_id=659227267 instance=ExtResource("9_7r4gi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.507)
+[node name="pressurePlateWeighted" parent="." unique_id=659227267 instance=ExtResource("9_7r4gi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6823545, 0, 0)

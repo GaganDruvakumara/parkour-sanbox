@@ -1,4 +1,5 @@
 extends Node3D
+class_name pressurePlate
 
 @onready var plate: AnimatableBody3D = $plate
 @onready var plateMesh: MeshInstance3D = $plate/MeshInstance3D
@@ -6,7 +7,7 @@ extends Node3D
 @onready var detector: Area3D = $detector
 
 var pressed: bool = false
-var plateSpeed: float = 0.1
+var plateSpeed: float = 0.2
 
 
 func setHeight(height: float):
@@ -16,14 +17,9 @@ func setHeight(height: float):
 	plateMesh.mesh.size.y = height
 	plateCollision.shape.size.y = height
 
-func _ready() -> void:
-	pass
-
-func _process(delta: float) -> void:
-	pass
 
 func _physics_process(delta: float) -> void:
-	pressed = len(detector.get_overlapping_bodies()) > 2
+	pressed = getState()
 	var plateHeight = plateMesh.mesh.size.y
 	if pressed:
 		plateHeight = move_toward(plateHeight, 0.07, plateSpeed * delta)
@@ -31,6 +27,10 @@ func _physics_process(delta: float) -> void:
 		plateHeight = move_toward(plateHeight, 0.12, plateSpeed * delta)
 	setHeight(plateHeight)
 		
+func getBodiesOnPlate():
+	var bodies: Array[Node3D] = detector.get_overlapping_bodies()
+	bodies = bodies.slice(2)
+	return bodies
 
 func getState():
-	return pressed;
+	return (len(getBodiesOnPlate) > 0);

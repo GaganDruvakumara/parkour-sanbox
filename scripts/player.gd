@@ -16,6 +16,7 @@ const maxChargeTime: float = 0.75
 const chargeStrengthConst: float = 15
 const heightCrouch: float = 1.4
 const heightStand: float = 1.8
+const weight: int = 65
 var speed: float = 5.0
 var sens: float = 0.25 * sensConstant
 var pitch: float = 0
@@ -94,8 +95,7 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("leftClick"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		$"../World/pressurePlate".pressed = !$"../World/pressurePlate".pressed
-		$"../World/pressurePlate".getState()
+		$"../World/door".open = !$"../World/door".open
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var relative = event.relative
 		pitch += relative.y * sens
