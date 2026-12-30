@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://brni00hbtsnyr"]
 
+[ext_resource type="Script" uid="uid://14oat6tmfe4c" path="res://scripts/mechanisms/fan.gd" id="1_dptfu"]
+
 [node name="fan" type="Node3D" unique_id=1665784300]
+script = ExtResource("1_dptfu")
 
 [node name="case" type="CSGPolygon3D" parent="." unique_id=992974135]
 use_collision = true
@@ -13,28 +16,139 @@ radius = 0.9
 height = 0.51
 sides = 50
 
-[node name="blades" type="Node3D" parent="case" unique_id=1747038297]
-
-[node name="hub" type="CSGCylinder3D" parent="case/blades" unique_id=39365531]
+[node name="hub" type="CSGCylinder3D" parent="case" unique_id=39365531]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 1, 1, -0.25)
 radius = 0.1
-height = 0.51
+height = 0.5
 sides = 50
 
-[node name="q1" type="Node3D" parent="case/blades" unique_id=1956591299]
+[node name="blades" type="Node3D" parent="." unique_id=1747038297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0)
 
-[node name="blade" type="Node3D" parent="case/blades/q1" unique_id=897035536]
-transform = Transform3D(0.8660254, 0.00087266415, 0.49999923, 0, 0.99999845, -0.0017453283, -0.5, 0.0015114986, 0.866024, 1, 1, 0)
+[node name="q1" type="Node3D" parent="blades" unique_id=1956591299]
 
-[node name="bladeGeom" type="CSGPolygon3D" parent="case/blades/q1/blade" unique_id=1608754179]
+[node name="blade" type="Node3D" parent="blades/q1" unique_id=897035536]
+transform = Transform3D(0.8660254, 0, 0.49999997, 0.04357787, 0.99619466, -0.075479075, -0.49809736, 0.08715573, 0.86272985, 0, 0, 0)
+rotation_order = 4
+
+[node name="bladeGeom" type="CSGPolygon3D" parent="blades/q1/blade" unique_id=1608754179]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, -0.05)
+use_collision = true
 polygon = PackedVector2Array(0.8716402, 0.6908513, 0.9216323, 0.8491572, 1, 1, 0.99360406, 0.69480896, 1.0095863, 0.5463971, 1.0355703, 0.41183707, 1.0735672, 0.27529818, 1.0795648, 0.17042047, 1.0475655, 0.11897099, 0.961605, 0.16448402, 0.9076261, 0.24957347, 0.88162476, 0.3346629, 0.85964495, 0.49099007)
 depth = 0.02
 
-[node name="blade2" type="Node3D" parent="case/blades/q1" unique_id=1440492886]
-transform = Transform3D(0.7504363, -0.4322569, 0.4999992, 0.49999923, 0.86602396, -0.0017453282, -0.43225694, 0.25130898, 0.86602396, 1, 1, 0)
+[node name="blade2" type="Node3D" parent="blades/q1" unique_id=177184965]
+transform = Transform3D(0.72821105, -0.49809733, 0.4707522, 0.47075224, 0.86272985, 0.18463318, -0.49809736, 0.08715573, 0.86272985, 0, 0, 0)
+rotation_order = 4
 
-[node name="bladeGeom" type="CSGPolygon3D" parent="case/blades/q1/blade2" unique_id=1094219508]
+[node name="bladeGeom" type="CSGPolygon3D" parent="blades/q1/blade2" unique_id=2111601601]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, -0.05)
+use_collision = true
+polygon = PackedVector2Array(0.8716402, 0.6908513, 0.9216323, 0.8491572, 1, 1, 0.99360406, 0.69480896, 1.0095863, 0.5463971, 1.0355703, 0.41183707, 1.0735672, 0.27529818, 1.0795648, 0.17042047, 1.0475655, 0.11897099, 0.961605, 0.16448402, 0.9076261, 0.24957347, 0.88162476, 0.3346629, 0.85964495, 0.49099007)
+depth = 0.02
+
+[node name="blade3" type="Node3D" parent="blades/q1" unique_id=745511953]
+transform = Transform3D(0.3952731, -0.86272985, 0.31536677, 0.7717889, 0.49809727, 0.39527312, -0.49809733, 0.08715573, 0.8627298, 0, 0, 0)
+rotation_order = 4
+
+[node name="bladeGeom" type="CSGPolygon3D" parent="blades/q1/blade3" unique_id=2061579822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, -0.05)
+use_collision = true
+polygon = PackedVector2Array(0.8716402, 0.6908513, 0.9216323, 0.8491572, 1, 1, 0.99360406, 0.69480896, 1.0095863, 0.5463971, 1.0355703, 0.41183707, 1.0735672, 0.27529818, 1.0795648, 0.17042047, 1.0475655, 0.11897099, 0.961605, 0.16448402, 0.9076261, 0.24957347, 0.88162476, 0.3346629, 0.85964495, 0.49099007)
+depth = 0.02
+
+[node name="blade4" type="Node3D" parent="blades/q1" unique_id=245722018]
+transform = Transform3D(-0.043577902, -0.9961946, 0.07547905, 0.86602527, -4.354505e-08, 0.49999994, -0.4980973, 0.08715573, 0.8627298, 0, 0, 0)
+rotation_order = 4
+
+[node name="bladeGeom" type="CSGPolygon3D" parent="blades/q1/blade4" unique_id=368147673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, -0.05)
+use_collision = true
+polygon = PackedVector2Array(0.8716402, 0.6908513, 0.9216323, 0.8491572, 1, 1, 0.99360406, 0.69480896, 1.0095863, 0.5463971, 1.0355703, 0.41183707, 1.0735672, 0.27529818, 1.0795648, 0.17042047, 1.0475655, 0.11897099, 0.961605, 0.16448402, 0.9076261, 0.24957347, 0.88162476, 0.3346629, 0.85964495, 0.49099007)
+depth = 0.02
+
+[node name="q2" type="Node3D" parent="blades" unique_id=1721136678]
+transform = Transform3D(-0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="blade" type="Node3D" parent="blades/q2" unique_id=608481751]
+transform = Transform3D(0.8660254, 0, 0.49999997, 0.04357787, 0.99619466, -0.075479075, -0.49809736, 0.08715573, 0.86272985, 0, 0, 0)
+rotation_order = 4
+
+[node name="bladeGeom" type="CSGPolygon3D" parent="blades/q2/blade" unique_id=482562509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, -0.05)
+use_collision = true
+polygon = PackedVector2Array(0.8716402, 0.6908513, 0.9216323, 0.8491572, 1, 1, 0.99360406, 0.69480896, 1.0095863, 0.5463971, 1.0355703, 0.41183707, 1.0735672, 0.27529818, 1.0795648, 0.17042047, 1.0475655, 0.11897099, 0.961605, 0.16448402, 0.9076261, 0.24957347, 0.88162476, 0.3346629, 0.85964495, 0.49099007)
+depth = 0.02
+
+[node name="blade2" type="Node3D" parent="blades/q2" unique_id=1316691140]
+transform = Transform3D(0.72821105, -0.49809733, 0.4707522, 0.47075224, 0.86272985, 0.18463318, -0.49809736, 0.08715573, 0.86272985, 0, 0, 0)
+rotation_order = 4
+
+[node name="bladeGeom" type="CSGPolygon3D" parent="blades/q2/blade2" unique_id=925848543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, -0.05)
+use_collision = true
+polygon = PackedVector2Array(0.8716402, 0.6908513, 0.9216323, 0.8491572, 1, 1, 0.99360406, 0.69480896, 1.0095863, 0.5463971, 1.0355703, 0.41183707, 1.0735672, 0.27529818, 1.0795648, 0.17042047, 1.0475655, 0.11897099, 0.961605, 0.16448402, 0.9076261, 0.24957347, 0.88162476, 0.3346629, 0.85964495, 0.49099007)
+depth = 0.02
+
+[node name="blade3" type="Node3D" parent="blades/q2" unique_id=1615680197]
+transform = Transform3D(0.3952731, -0.86272985, 0.31536677, 0.7717889, 0.49809727, 0.39527312, -0.49809733, 0.08715573, 0.8627298, 0, 0, 0)
+rotation_order = 4
+
+[node name="bladeGeom" type="CSGPolygon3D" parent="blades/q2/blade3" unique_id=1321788446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, -0.05)
+use_collision = true
+polygon = PackedVector2Array(0.8716402, 0.6908513, 0.9216323, 0.8491572, 1, 1, 0.99360406, 0.69480896, 1.0095863, 0.5463971, 1.0355703, 0.41183707, 1.0735672, 0.27529818, 1.0795648, 0.17042047, 1.0475655, 0.11897099, 0.961605, 0.16448402, 0.9076261, 0.24957347, 0.88162476, 0.3346629, 0.85964495, 0.49099007)
+depth = 0.02
+
+[node name="blade4" type="Node3D" parent="blades/q2" unique_id=1119522160]
+transform = Transform3D(-0.043577902, -0.9961946, 0.07547905, 0.86602527, -4.354505e-08, 0.49999994, -0.4980973, 0.08715573, 0.8627298, 0, 0, 0)
+rotation_order = 4
+
+[node name="bladeGeom" type="CSGPolygon3D" parent="blades/q2/blade4" unique_id=488886232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, -0.05)
+use_collision = true
+polygon = PackedVector2Array(0.8716402, 0.6908513, 0.9216323, 0.8491572, 1, 1, 0.99360406, 0.69480896, 1.0095863, 0.5463971, 1.0355703, 0.41183707, 1.0735672, 0.27529818, 1.0795648, 0.17042047, 1.0475655, 0.11897099, 0.961605, 0.16448402, 0.9076261, 0.24957347, 0.88162476, 0.3346629, 0.85964495, 0.49099007)
+depth = 0.02
+
+[node name="q3" type="Node3D" parent="blades" unique_id=277558207]
+transform = Transform3D(-0.50000006, 0.8660254, 0, -0.8660254, -0.50000006, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="blade" type="Node3D" parent="blades/q3" unique_id=1305562281]
+transform = Transform3D(0.8660254, 0, 0.49999997, 0.04357787, 0.99619466, -0.075479075, -0.49809736, 0.08715573, 0.86272985, 0, 0, 0)
+rotation_order = 4
+
+[node name="bladeGeom" type="CSGPolygon3D" parent="blades/q3/blade" unique_id=53183566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, -0.05)
+use_collision = true
+polygon = PackedVector2Array(0.8716402, 0.6908513, 0.9216323, 0.8491572, 1, 1, 0.99360406, 0.69480896, 1.0095863, 0.5463971, 1.0355703, 0.41183707, 1.0735672, 0.27529818, 1.0795648, 0.17042047, 1.0475655, 0.11897099, 0.961605, 0.16448402, 0.9076261, 0.24957347, 0.88162476, 0.3346629, 0.85964495, 0.49099007)
+depth = 0.02
+
+[node name="blade2" type="Node3D" parent="blades/q3" unique_id=1635075223]
+transform = Transform3D(0.72821105, -0.49809733, 0.4707522, 0.47075224, 0.86272985, 0.18463318, -0.49809736, 0.08715573, 0.86272985, 0, 0, 0)
+rotation_order = 4
+
+[node name="bladeGeom" type="CSGPolygon3D" parent="blades/q3/blade2" unique_id=1669223907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, -0.05)
+use_collision = true
+polygon = PackedVector2Array(0.8716402, 0.6908513, 0.9216323, 0.8491572, 1, 1, 0.99360406, 0.69480896, 1.0095863, 0.5463971, 1.0355703, 0.41183707, 1.0735672, 0.27529818, 1.0795648, 0.17042047, 1.0475655, 0.11897099, 0.961605, 0.16448402, 0.9076261, 0.24957347, 0.88162476, 0.3346629, 0.85964495, 0.49099007)
+depth = 0.02
+
+[node name="blade3" type="Node3D" parent="blades/q3" unique_id=2121235533]
+transform = Transform3D(0.3952731, -0.86272985, 0.31536677, 0.7717889, 0.49809727, 0.39527312, -0.49809733, 0.08715573, 0.8627298, 0, 0, 0)
+rotation_order = 4
+
+[node name="bladeGeom" type="CSGPolygon3D" parent="blades/q3/blade3" unique_id=335887896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, -0.05)
+use_collision = true
+polygon = PackedVector2Array(0.8716402, 0.6908513, 0.9216323, 0.8491572, 1, 1, 0.99360406, 0.69480896, 1.0095863, 0.5463971, 1.0355703, 0.41183707, 1.0735672, 0.27529818, 1.0795648, 0.17042047, 1.0475655, 0.11897099, 0.961605, 0.16448402, 0.9076261, 0.24957347, 0.88162476, 0.3346629, 0.85964495, 0.49099007)
+depth = 0.02
+
+[node name="blade4" type="Node3D" parent="blades/q3" unique_id=529829139]
+transform = Transform3D(-0.043577902, -0.9961946, 0.07547905, 0.86602527, -4.354505e-08, 0.49999994, -0.4980973, 0.08715573, 0.8627298, 0, 0, 0)
+rotation_order = 4
+
+[node name="bladeGeom" type="CSGPolygon3D" parent="blades/q3/blade4" unique_id=491399085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, -0.05)
+use_collision = true
 polygon = PackedVector2Array(0.8716402, 0.6908513, 0.9216323, 0.8491572, 1, 1, 0.99360406, 0.69480896, 1.0095863, 0.5463971, 1.0355703, 0.41183707, 1.0735672, 0.27529818, 1.0795648, 0.17042047, 1.0475655, 0.11897099, 0.961605, 0.16448402, 0.9076261, 0.24957347, 0.88162476, 0.3346629, 0.85964495, 0.49099007)
 depth = 0.02
