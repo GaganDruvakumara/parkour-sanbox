@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://14oat6tmfe4c" path="res://scripts/mechanisms/fan.gd" id="1_dptfu"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_n42re"]
+size = Vector3(2, 2, 2)
+
 [node name="fan" type="Node3D" unique_id=1665784300]
 script = ExtResource("1_dptfu")
 
@@ -152,3 +155,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, -0.05)
 use_collision = true
 polygon = PackedVector2Array(0.8716402, 0.6908513, 0.9216323, 0.8491572, 1, 1, 0.99360406, 0.69480896, 1.0095863, 0.5463971, 1.0355703, 0.41183707, 1.0735672, 0.27529818, 1.0795648, 0.17042047, 1.0475655, 0.11897099, 0.961605, 0.16448402, 0.9076261, 0.24957347, 0.88162476, 0.3346629, 0.85964495, 0.49099007)
 depth = 0.02
+
+[node name="airflow" type="Area3D" parent="." unique_id=1767849204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="airflow" unique_id=1679894695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+shape = SubResource("BoxShape3D_n42re")

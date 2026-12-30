@@ -16,7 +16,7 @@ const maxChargeTime: float = 0.75
 const chargeStrengthConst: float = 15
 const heightCrouch: float = 1.4
 const heightStand: float = 1.8
-const weight: int = 65
+const mass: int = 65
 var speed: float = 5.0
 var sens: float = 0.25 * sensConstant
 var pitch: float = 0
@@ -127,3 +127,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		holdingRayRange = clamp(holdingRayRange, 1, 5)
 	if event.is_action_pressed("showControls"):
 		controlsLabel.visible = !controlsLabel.visible
+
+
+	

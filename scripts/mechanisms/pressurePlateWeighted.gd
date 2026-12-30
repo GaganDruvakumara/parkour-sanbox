@@ -10,7 +10,7 @@ func getWeightOnPlate():
 		if body is RigidBody3D:
 			weight += body.mass
 		elif body is CharacterBody3D:
-			weight += body.weight
+			weight += body.mass
 	return weight
 			
 
