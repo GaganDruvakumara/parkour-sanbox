@@ -95,6 +95,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("leftClick"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		$"../World/pressurePlate".pressed = !$"../World/pressurePlate".pressed
+		$"../World/pressurePlate".getState()
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var relative = event.relative
 		pitch += relative.y * sens

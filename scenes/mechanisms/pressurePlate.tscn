@@ -26,3 +26,9 @@ mesh = SubResource("BoxMesh_o1ao8")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="plate" unique_id=850164887]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
 shape = SubResource("BoxShape3D_n42re")
+
+[node name="detector" type="Area3D" parent="." unique_id=1006913935]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="detector" unique_id=1209059331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+shape = SubResource("BoxShape3D_n42re")
