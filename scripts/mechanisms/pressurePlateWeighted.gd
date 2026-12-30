@@ -4,6 +4,7 @@ var activationWeight: float = 2.0
 
 func getWeightOnPlate():
 	var bodies: Array[Node3D] = getBodiesOnPlate()
+	#print(bodies)
 	var weight: float = 0.0
 	for body in bodies:
 		if body is RigidBody3D:

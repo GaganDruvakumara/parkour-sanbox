@@ -30,6 +30,18 @@ func _physics_process(delta: float) -> void:
 func getBodiesOnPlate():
 	var bodies: Array[Node3D] = detector.get_overlapping_bodies()
 	bodies = bodies.slice(2)
+	var oldLen: int
+	var newLen: int = len(bodies)
+	while(oldLen != newLen):
+		oldLen = len(bodies)
+		for body in bodies:
+			if body is RigidBody3D:
+				var bodyCollisions = body.get_colliding_bodies()
+				if len(bodyCollisions):
+					for collidingBody in bodyCollisions:
+						if (collidingBody is RigidBody3D or collidingBody is CharacterBody3D) && collidingBody not in bodies:
+							bodies.append(collidingBody)
+		newLen = len(bodies)
 	return bodies
 
 func getState():

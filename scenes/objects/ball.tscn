@@ -10,6 +10,8 @@
 
 [node name="ball" type="RigidBody3D" unique_id=1005355787]
 physics_material_override = SubResource("PhysicsMaterial_hlf5b")
+contact_monitor = true
+max_contacts_reported = 16
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1411536856]
 shape = SubResource("SphereShape3D_o1ao8")

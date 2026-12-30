@@ -10,6 +10,8 @@ material = ExtResource("1_qiio1")
 size = Vector3(0.5, 0.5, 0.5)
 
 [node name="RigidBody3D" type="RigidBody3D" unique_id=1154037165]
+contact_monitor = true
+max_contacts_reported = 16
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1459888537]
 shape = SubResource("BoxShape3D_o1ao8")
