@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://brni00hbtsnyr"]
+
+[node name="fan" type="Node3D" unique_id=1665784300]
+
+[node name="case" type="CSGPolygon3D" parent="." unique_id=992974135]
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0, 2, 2, 2, 2, 0)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="case" unique_id=2025644595]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 1, 1, -0.25)
+operation = 2
+radius = 0.9
+height = 0.51
+sides = 50
+
+[node name="blades" type="Node3D" parent="case" unique_id=1747038297]
+
+[node name="hub" type="CSGCylinder3D" parent="case/blades" unique_id=39365531]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 1, 1, -0.25)
+radius = 0.1
+height = 0.51
+sides = 50
+
+[node name="q1" type="Node3D" parent="case/blades" unique_id=1956591299]
+
+[node name="blade" type="Node3D" parent="case/blades/q1" unique_id=897035536]
+transform = Transform3D(0.8660254, 0.00087266415, 0.49999923, 0, 0.99999845, -0.0017453283, -0.5, 0.0015114986, 0.866024, 1, 1, 0)
+
+[node name="bladeGeom" type="CSGPolygon3D" parent="case/blades/q1/blade" unique_id=1608754179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, -0.05)
+polygon = PackedVector2Array(0.8716402, 0.6908513, 0.9216323, 0.8491572, 1, 1, 0.99360406, 0.69480896, 1.0095863, 0.5463971, 1.0355703, 0.41183707, 1.0735672, 0.27529818, 1.0795648, 0.17042047, 1.0475655, 0.11897099, 0.961605, 0.16448402, 0.9076261, 0.24957347, 0.88162476, 0.3346629, 0.85964495, 0.49099007)
+depth = 0.02
+
+[node name="blade2" type="Node3D" parent="case/blades/q1" unique_id=1440492886]
+transform = Transform3D(0.7504363, -0.4322569, 0.4999992, 0.49999923, 0.86602396, -0.0017453282, -0.43225694, 0.25130898, 0.86602396, 1, 1, 0)
+
+[node name="bladeGeom" type="CSGPolygon3D" parent="case/blades/q1/blade2" unique_id=1094219508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, -0.05)
+polygon = PackedVector2Array(0.8716402, 0.6908513, 0.9216323, 0.8491572, 1, 1, 0.99360406, 0.69480896, 1.0095863, 0.5463971, 1.0355703, 0.41183707, 1.0735672, 0.27529818, 1.0795648, 0.17042047, 1.0475655, 0.11897099, 0.961605, 0.16448402, 0.9076261, 0.24957347, 0.88162476, 0.3346629, 0.85964495, 0.49099007)
+depth = 0.02

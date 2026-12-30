@@ -34,7 +34,7 @@ func getBodiesOnPlate():
 	var newLen: int = len(bodies)
 	while(oldLen != newLen):
 		oldLen = len(bodies)
-		for body in bodies:
+		for body in bodies.duplicate():
 			if body is RigidBody3D:
 				var bodyCollisions = body.get_colliding_bodies()
 				if len(bodyCollisions):
