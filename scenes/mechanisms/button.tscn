@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dnpgapy7ivajs"]
+
+[ext_resource type="Script" uid="uid://wv1xbc2l1lg4" path="res://scripts/mechanisms/button.gd" id="1_w2ykm"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_o1ao8"]
+size = Vector3(0.3, 0.15, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n42re"]
+size = Vector3(0.3, 0.15, 0.3)
+
+[node name="button" type="Node3D" unique_id=584568747]
+script = ExtResource("1_w2ykm")
+
+[node name="pedastol" type="CSGBox3D" parent="." unique_id=221027049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+use_collision = true
+size = Vector3(0.6, 0.25, 0.6)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="pedastol" unique_id=203128169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
+size = Vector3(0.3, 1, 0.3)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="pedastol" unique_id=335007430]
+transform = Transform3D(1, 0, 0, 0, 0.819152, -0.5735764, 0, 0.5735764, 0.819152, 0, 1.1, 0.06)
+size = Vector3(0.5, 0.2, 0.5)
+
+[node name="buttonNode" type="Node3D" parent="." unique_id=532783157]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, 0, 1.1, -0.02975136)
+
+[node name="buttonBody" type="AnimatableBody3D" parent="buttonNode" unique_id=748477374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="buttonNode/buttonBody" unique_id=808862825]
+mesh = SubResource("BoxMesh_o1ao8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="buttonNode/buttonBody" unique_id=1448422504]
+shape = SubResource("BoxShape3D_n42re")

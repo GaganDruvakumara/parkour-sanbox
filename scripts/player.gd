@@ -88,7 +88,8 @@ func _physics_process(delta: float) -> void:
 
 	var acceleration: Vector3 = forceApplied / mass
 	velocity += acceleration * delta
-
+	
+	$"../World/button".pressed = Input.is_action_pressed("leftClick")
 	
 	move_and_slide()
 		
