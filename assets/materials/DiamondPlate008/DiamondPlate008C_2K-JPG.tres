@@ -22,4 +22,5 @@ ao_texture_channel = 4
 heightmap_enabled = true
 heightmap_scale = 1.0
 heightmap_texture = ExtResource("Displacement")
-uv1_scale = Vector3(3, 3, 3)
+uv1_scale = Vector3(1.2, 1.2, 1.2)
+uv1_triplanar = true

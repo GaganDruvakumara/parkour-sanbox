@@ -93,7 +93,7 @@ func _physics_process(delta: float) -> void:
 	var acceleration: Vector3 = forceApplied / mass
 	velocity += acceleration * delta
 
-	$"../World/door".open = $"../World/buttonPedastol".pressed
+	$"../World/door".open = $"../World/buttonPedastol".pressed || $"../World/pressurePlateWeighted".pressed
 	move_and_slide()
 		
 func _input(event: InputEvent) -> void:

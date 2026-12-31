@@ -9,7 +9,7 @@ size = Vector3(0.5, 0.5, 0.5)
 material = ExtResource("1_qiio1")
 size = Vector3(0.5, 0.5, 0.5)
 
-[node name="RigidBody3D" type="RigidBody3D" unique_id=1154037165 groups=["holdable"]]
+[node name="smolCube" type="RigidBody3D" unique_id=1154037165 groups=["holdable"]]
 contact_monitor = true
 max_contacts_reported = 16
 

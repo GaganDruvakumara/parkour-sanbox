@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://d0vaw65mt3uhw"]
 
 [ext_resource type="Script" uid="uid://berhlgiaim4cc" path="res://scripts/mechanisms/pressurePlate.gd" id="1_8ven5"]
+[ext_resource type="Material" uid="uid://bf5vaxe3kyumc" path="res://assets/materials/Metal046/Metal046B_2K-JPG.tres" id="2_jn81s"]
+[ext_resource type="Material" uid="uid://ddffy1usijw8a" path="res://assets/materials/DiamondPlate008/DiamondPlate008C_2K-JPG.tres" id="3_o7wg0"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_o1ao8"]
 size = Vector3(1.1, 0.12, 1.1)
@@ -16,12 +18,14 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.6
 use_collision = true
 polygon = PackedVector2Array(0, 0, 0, 1.2, 1.2, 1.2, 1.2, 0)
 depth = 0.05
+material = ExtResource("2_jn81s")
 
 [node name="plate" type="AnimatableBody3D" parent="." unique_id=266665256]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="plate" unique_id=358377880]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
 mesh = SubResource("BoxMesh_o1ao8")
+surface_material_override/0 = ExtResource("3_o7wg0")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="plate" unique_id=850164887]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
@@ -30,5 +34,5 @@ shape = SubResource("BoxShape3D_n42re")
 [node name="detector" type="Area3D" parent="." unique_id=1006913935]
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="detector" unique_id=1209059331]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0)
 shape = SubResource("BoxShape3D_n42re")
