@@ -67,8 +67,12 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, speed*.1)
 		velocity.z = move_toward(velocity.z, 0, speed*.1)
 		
-	if interactRay.is_colliding() && !heldObject && interactRay.get_collider() is RigidBody3D:
-		interactLabel.text = "Press [E] to interact with " + interactRay.get_collider().name
+	if interactRay.is_colliding() && !heldObject:
+		var obj = interactRay.get_collider()
+		if obj.is_in_group("interactable"):
+			interactLabel.text = "Press [E] to interact with " + interactRay.get_collider().name
+		elif obj.is_in_group("holdable"):
+			interactLabel.text = "Press [E] to hold " + interactRay.get_collider().name
 	else:
 		interactLabel.text = ""
 	if heldObject:
@@ -88,8 +92,8 @@ func _physics_process(delta: float) -> void:
 
 	var acceleration: Vector3 = forceApplied / mass
 	velocity += acceleration * delta
-	
-	
+
+	$"../World/door".open = $"../World/buttonPedastol".pressed
 	move_and_slide()
 		
 func _input(event: InputEvent) -> void:
@@ -99,8 +103,6 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("leftClick"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		$"../World/door".open = !$"../World/door".open
-		$"../World/button".press()
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var relative = event.relative
 		pitch += relative.y * sens
@@ -109,13 +111,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotate_y(relative.x * sens)
 	if event.is_action_pressed("interact"):
 		var obj = interactRay.get_collider()
-		if(!heldObject && obj is RigidBody3D):
-			if interactRay.is_colliding():
-				heldObject = obj
-				print("Now holding " + str(obj.name))
-		else:
-			heldObject = null
-			charging = false
+		if obj:
+			if obj.is_in_group("interactable"):
+				obj.interact()
+			elif(!heldObject && obj.is_in_group("holdable")):
+				if interactRay.is_colliding():
+					heldObject = obj
+					print("Now holding " + str(obj.name))
+			else:
+				heldObject = null
+				charging = false
 	
 	if event.is_action("throw") && heldObject:
 		charging = event.is_pressed()

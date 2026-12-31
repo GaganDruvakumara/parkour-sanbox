@@ -8,7 +8,7 @@
 
 [sub_resource type="SphereMesh" id="SphereMesh_n42re"]
 
-[node name="ball" type="RigidBody3D" unique_id=1005355787]
+[node name="ball" type="RigidBody3D" unique_id=1005355787 groups=["holdable"]]
 physics_material_override = SubResource("PhysicsMaterial_hlf5b")
 contact_monitor = true
 max_contacts_reported = 16
