@@ -89,7 +89,6 @@ func _physics_process(delta: float) -> void:
 	var acceleration: Vector3 = forceApplied / mass
 	velocity += acceleration * delta
 	
-	$"../World/button".pressed = Input.is_action_pressed("leftClick")
 	
 	move_and_slide()
 		
@@ -101,6 +100,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("leftClick"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		$"../World/door".open = !$"../World/door".open
+		$"../World/button".press()
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var relative = event.relative
 		pitch += relative.y * sens
