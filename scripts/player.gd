@@ -11,7 +11,7 @@ extends CharacterBody3D
 
 const jumpVel: float = 4.5
 const sensConstant: float = -0.02
-const holdingRayStrength: float = 2
+const holdingRayStrength: float = 10
 const maxChargeTime: float = 0.75
 const chargeStrengthConst: float = 15
 const heightCrouch: float = 1.4
@@ -80,7 +80,10 @@ func _physics_process(delta: float) -> void:
 		
 	if heldObject:
 		var targetPos: Vector3 = head.to_global(Vector3(0,0,-holdingRayRange))
-		heldObject.linear_velocity = (targetPos - heldObject.global_position) * holdingRayStrength
+		var targetDist: Vector3 = (targetPos - heldObject.global_position) * holdingRayStrength
+		var dampening: Vector3 = -heldObject.linear_velocity * targetDist * 0.5
+		var gravityComp: Vector3 = -heldObject.get_gravity()
+		heldObject.apply_force(targetDist + dampening + gravityComp)
 		
 	if charging:
 		chargeTime += delta
@@ -89,7 +92,7 @@ func _physics_process(delta: float) -> void:
 		chargeTime = move_toward(chargeTime, 0, 0.08)
 	chargeBar.value = (chargeTime / maxChargeTime) * 100
 	chargeBar.visible = (chargeTime / maxChargeTime) > 0
-
+	
 	var acceleration: Vector3 = forceApplied / mass
 	velocity += acceleration * delta
 
@@ -118,9 +121,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				if interactRay.is_colliding():
 					heldObject = obj
 					print("Now holding " + str(obj.name))
-			else:
-				heldObject = null
-				charging = false
+		else:
+			heldObject = null
+			charging = false
 	
 	if event.is_action("throw") && heldObject:
 		charging = event.is_pressed()
