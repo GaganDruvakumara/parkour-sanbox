@@ -11,7 +11,8 @@ extends CharacterBody3D
 
 const jumpVel: float = 4.5
 const sensConstant: float = -0.02
-const holdingRayStrength: float = 10
+const pConst: float = 10
+const dConst: float = 0.455
 const maxChargeTime: float = 0.75
 const chargeStrengthConst: float = 15
 const heightCrouch: float = 1.4
@@ -80,10 +81,10 @@ func _physics_process(delta: float) -> void:
 		
 	if heldObject:
 		var targetPos: Vector3 = head.to_global(Vector3(0,0,-holdingRayRange))
-		var targetDist: Vector3 = (targetPos - heldObject.global_position) * holdingRayStrength
-		var dampening: Vector3 = -heldObject.linear_velocity * targetDist * 0.5
+		var pForce: Vector3 = (targetPos - heldObject.global_position) * pConst
+		var dForce: Vector3 = -heldObject.linear_velocity * pForce * dConst
 		var gravityComp: Vector3 = -heldObject.get_gravity()
-		heldObject.apply_force(targetDist + dampening + gravityComp)
+		heldObject.apply_force(pForce + dForce + gravityComp)
 		
 	if charging:
 		chargeTime += delta
